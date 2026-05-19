@@ -1,0 +1,25 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "dockerfilePath": "Dockerfile",
+    "buildCommand": "docker build --build-arg BUILD_HASH=$(git rev-parse HEAD) -t open-webui ."
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "sleepApplication": false,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10,
+    "mountPath": "/app/backend/data"
+  },
+  "env": {
+    "OPENAI_API_BASE_URL": {
+      "fromEnv": "OPENAI_API_BASE_URL"
+    },
+    "OPENAI_API_KEY": {
+      "fromEnv": "OPENAI_API_KEY"
+    },
+    "WEBUI_SECRET_KEY": {
+      "fromEnv": "WEBUI_SECRET_KEY"
+    }
+  }
+}
